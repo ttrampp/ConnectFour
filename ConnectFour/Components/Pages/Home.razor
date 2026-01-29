@@ -1,7 +1,58 @@
 ﻿@page "/"
+@rendermode InteractiveServer
+@using System.Drawing
 
 <PageTitle>Index</PageTitle>
+
+<!--This section is just the "settings panel" at the top of the page. It lets users pick colors before playing (Board and player)-->
+<section style="max-width: 30em; margin-left: 10px;">
+    <h3>Cusomize Colors</h3>
+    <!--This is just the layout: put 3 color pickers side-by-side. Flex + gap = spaced out nicely-->
+
+    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+
+        <!-- Board Color Picker -->
+        <div>
+            <label for="boardColor">Board</label>
+            <br />
+            <input id="boardColor" type="color" @bind="boardColorHex" @bind:event="oninput" />
+        </div>
+
+        <!-- Player 1 color picker-->
+        <div>
+            <label for="p1Color">Player 1</label><br />
+            <input id="p1Color" type="color" @bind="player1ColorHex" @bind:event="oninput" />
+        </div>
+
+        <!-- Player 2 color picker-->
+        <div>
+            <label for="p2Color">Player 2</label><br />
+            <input id="p2Color" type="color" @bind="player2ColorHex" @bind:event="oninput" />
+        </div>
+
+    </div>
+</section>
+
+<br />
+
+<!-- This is the game board component-->
+
+
 <Board @rendermode="InteractiveServer"
-       BoardColor="System.Drawing.Color.Black"
-       Player1Color="System.Drawing.Color.Green"
-       Player2Color="System.Drawing.Color.Purple" />
+       BoardColor="@BoardColor"
+       Player1Color="@Player1Color"
+       Player2Color="@Player2Color" />
+
+@code {
+    /*The color picker gives HEX strings, so we store the raw picker results as strings first
+        Default colors are: Board: black; Player 1: green; Player 2: purple
+    */
+
+    private string boardColorHex = "#000000";
+    private string player1ColorHex = "#00ff00";
+    private string player2ColorHex = "#800080";
+
+    private Color BoardColor => ColorTranslator.FromHtml(boardColorHex);
+    private Color Player1Color => ColorTranslator.FromHtml(player1ColorHex);
+    private Color Player2Color => ColorTranslator.FromHtml(player2ColorHex);
+}
